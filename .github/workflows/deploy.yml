@@ -1,9 +1,13 @@
 # Deploy https://d-cockpit.de with GitHub's official Pages actions.
-# jekyll-build-pages uses the same github-pages Jekyll image as today's
-# branch publish, so the Primer theme, README.md, and
-# _includes/head-custom.html (GoatCounter) render the same page.
-# No extra token is required. This file does not change DNS or the
-# custom domain already stored in the repository Pages settings.
+# The site is the static v04 HTML. It is assembled into _site and uploaded
+# as-is. Jekyll and the Primer theme are not applied, because a theme layout
+# would not deliver the design documents unchanged.
+#
+# CNAME is copied into the Pages artifact unchanged. deploy-pages reads that
+# file and keeps the custom domain already stored for this repository.
+# Do not remove CNAME and do not change the name inside it: the HTTPS
+# certificate is issued for d-cockpit.de (and www.d-cockpit.de).
+# This workflow does not change DNS records.
 name: Deploy to GitHub Pages
 
 on:
@@ -34,18 +38,17 @@ jobs:
         uses: actions/configure-pages@v6
 
       # Future data update + plausibility check:
-      # Insert that step here, after checkout and before the Jekyll build.
+      # Insert that step here, after checkout and before the site is assembled.
       # It should fail the job when the updated data is not plausible, so a
       # bad dataset is never built or uploaded.
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
+      - name: Assemble static site
+        run: bash script/assemble-site.sh
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
   deploy:
     needs: build
