@@ -165,7 +165,7 @@ def main() -> int:
             fail(f"missing {rel}")
 
     impressum = (site / "impressum.html").read_text(encoding="utf-8")
-    if "tel:+494023868488" not in impressum or "+49 40 23868488" not in impressum:
+    if "tel:+494023868487" not in impressum or "+49 40 23868487" not in impressum:
         fail("impressum is missing the 1-11.eu phone number")
     if "mailto:cockpit@1-11.eu" not in impressum or "contact@1-11.eu" in impressum:
         fail("impressum email changed")
